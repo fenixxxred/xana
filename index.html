@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Red Room — Xana Loka</title>
+
+<link href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css" rel="stylesheet">
+
+<style>
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:"Poppins",sans-serif;
+  background: #ffe4ef;
+  color:#000000;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* NAVBAR */
+nav{
+  width:100%;
+  padding:22px 50px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:absolute;
+  top:0;
+  left:0;
+  z-index:10;
+}
+
+.nav-left{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.nav-left img{
+  width:80px;
+  height:80px;
+  object-fit:cover; 
+  cursor: pointer;
+}
+
+.nav-left h1{
+  font-size:23px;
+  font-weight:600;
+  color:#0a0005; /* rosa premium */
+
+}
+
+.cart-btn{
+  font-size:28px;
+  cursor:pointer;
+  color:#f73e97;
+}
+
+/* HERO */
+.hero{
+  width:100%;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 70px;
+  margin-top:20px;
+}
+
+.hero-left{
+  max-width:540px;
+}
+
+.hero-left h1{
+  font-size:58px;
+  font-weight:700;
+  line-height:1.2;
+  margin-bottom:1px;
+  color: #f73e97;
+  text-shadow: 0 2px 3px rgb(0, 0, 0);
+}
+.hero-left h2{
+    font-size:30px;
+  font-weight:700;
+  line-height:1.2;
+  margin-bottom:18px;
+  color: #f73e97;
+  text-shadow: 0 2px 2px rgb(0, 0, 0);
+}
+
+.hero-left p{
+  font-size:18px;
+  opacity:0.95;
+  margin-bottom:35px;
+}
+
+/* PREÇOS */
+.price-box{
+  margin-bottom:28px;
+}
+
+.old-price{
+  font-size:22px;
+  opacity:0.6;
+  text-decoration:line-through;
+  color:#000000;
+}
+
+.new-price{
+  font-size:40px;
+  font-weight:700;
+  color: #2ce626;
+  text-shadow: 0 2px 3px rgb(0, 0, 0);
+}
+
+/* BOTÕES */
+.btn{
+  padding:15px 30px;
+  border-radius:50px;
+  font-size:17px;
+  font-weight:600;
+  cursor:pointer;
+  border: none;
+  transition:0.3s ease;
+}
+
+.btn-buy{
+  background:linear-gradient(90deg,#ff76ad,#ff9acb);
+  color:#3d0c0c;
+}
+
+.btn-buy:hover{
+  background:linear-gradient(90deg,#ff8ebb,#ffb5d5);
+}
+
+.btn-cart{
+  background:transparent;
+  border-color:#ffb6d9;
+  margin-left:14px;
+  background:#ff8ebb;
+  color:#3d0c0c;
+}
+
+.btn-cart:hover{
+  background:#ffb5d5;
+}
+
+/* IMAGEM DIREITA */
+.hero-right img{
+  width:580px;
+  max-width:100%;
+  transform: rotate(-8deg);
+  transition:0.4s ease;
+  cursor: pointer;
+}
+
+.hero-right img:hover{
+  transform: rotate(-2deg) scale(1.04);
+}
+
+.cart-btn{
+  position:relative;
+  font-size:28px;
+  cursor:pointer;
+  color:#f73e97;
+}
+
+#cartCount{
+  position:absolute;
+  top:-6px;
+  right:-10px;
+  background:#2ce626;
+  color:#000;
+  font-size:12px;
+  font-weight:700;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.cart-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+  z-index:99;
+  align-items:center;
+  justify-content:center;
+}
+
+.cart-box{
+  background:#fff;
+  width:90%;
+  max-width:420px;
+  padding:25px;
+  border-radius:18px;
+  position:relative;
+  animation:fadeUp .3s ease;
+}
+
+.cart-box h2{
+  color:#f73e97;
+  margin-bottom:15px;
+}
+
+.cart-total{
+  margin: 15px;
+  font-weight:600;
+}
+
+.cart-close{
+  position:absolute;
+  top:12px;
+  right:14px;
+  border:none;
+  background:none;
+  font-size:26px;
+  cursor:pointer;
+  color:#999;
+}
+
+.cart-close:hover{
+  color:#f73e97;
+}
+
+
+
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(20px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+.floating-cat{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:120px;
+  z-index:50;
+  pointer-events:none;
+  animation: floatCat 4s ease-in-out infinite;
+  filter: drop-shadow(0 10px 25px rgba(0,0,0,.25));
+  cursor: pointer;
+}
+
+/* animação suave de flutuação */
+@keyframes floatCat{
+  0%{ transform:translateY(0); }
+  50%{ transform:translateY(-12px); }
+  100%{ transform:translateY(0); }
+}
+
+
+
+
+/* =========================
+   MOBILE (até 900px)
+========================= */
+@media (max-width: 900px){
+
+  body{
+    overflow-x:hidden;
+  }
+
+  /* NAVBAR */
+  nav{
+    padding:16px 20px;
+    position:fixed;
+    background:#ffe4ef;
+  }
+
+  .nav-left img{
+    width:40px;
+    height:40px;
+  }
+
+  .nav-left h1{
+    font-size:18px;
+  }
+
+  .cart-btn{
+    font-size:26px;
+  }
+
+  /* HERO */
+  .hero{
+    flex-direction:column;
+    justify-content:flex-start;
+    height:auto;
+    padding:120px 20px 40px;
+    margin-top:0;
+  }
+
+  .hero-left{
+    max-width:100%;
+  }
+
+  .hero-left h1{
+    font-size:42px;
+    line-height:1.15;
+    margin:25px 0 1px 0;
+    text-shadow: 0 2px 2px rgb(0, 0, 0);
+  }
+
+  .hero-left h2{
+    font-size:28px;
+    line-height:1.15;
+    margin:2px 0 14px 0;
+    text-shadow: 0 2px 2px rgb(0, 0, 0);
+  }
+
+  .hero-left p{
+    font-size:15px;
+    margin-bottom:25px;
+  }
+
+  /* PREÇOS */
+  .old-price{
+    font-size:18px;
+  }
+
+  .new-price{
+    font-size:34px;
+  }
+
+  /* BOTÕES */
+  .btn{
+    width:100%;
+    max-width:340px;
+    margin:8px auto;
+    font-size:16px;
+  }
+
+  .btn-cart{
+    margin-left:0;
+  }
+
+  /* IMAGEM DO PRODUTO */
+  .hero-right{
+    margin-top:30px;
+  }
+
+  .hero-right img{
+    width:260px;
+    transform:rotate(5deg);
+  }
+
+  /* MODAL DO CARRINHO */
+  .cart-box{
+    width:92%;
+    padding:20px;
+    border-radius:16px;
+  }
+
+  .cart-box h2{
+    font-size:20px;
+  }
+
+  .cart-total{
+    font-size:16px;
+  }
+
+  /* GATINHA FLUTUANTE */
+  .floating-cat{
+    width:85px;
+    bottom:14px;
+    right:14px;
+    opacity:.95;
+  }
+}
+
+/* =========================
+   MOBILE MUITO PEQUENO
+========================= */
+@media (max-width: 420px){
+
+  .hero-left p{
+    font-size:14px;
+  }
+
+  .new-price{
+    font-size:30px;
+  }
+
+  .hero-right img{
+    width:270px;
+  }
+
+  .floating-cat{
+    width:70px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-left">
+    <a href="https://fenixxxred.github.io/catalogo-red/"><img src="img/redroom.png" alt="logo"></a>
+  </div>
+
+<div class="cart-btn" onclick="openCart()">
+  <i class='bx bx-cart'></i>
+  <span id="cartCount">0</span>
+</div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">  
+  <div class="hero-right">
+    <!-- RECOMENDADO: IMAGEM COM FUNDO TRANSPARENTE EM ROSA -->
+    <img src="img/xanaa.png" alt="Produto">
+  </div>
+  <div class="hero-left">
+    <h1>Xana Loka </h1>
+    <h2>Hot Ice & Vibra 15g</h2>
+
+    <p>
+      Prazer elevado ao extremo com um toque feminino luxuoso.  
+      A combinação intensa de quente, gelado e vibração agora numa versão rosa irresistível.
+    </p>
+
+    <div class="price-box">
+      <div class="old-price">R$ 45,00</div>
+      <div class="new-price">R$ 35,00</div>
+    </div>
+
+    <button class="btn btn-buy" onclick="comprar()">Comprar Agora</button>
+    <button class="btn btn-cart" onclick="addToCart()">Adicionar ao Carrinho</button>
+  </div>
+
+
+<img src="img/gatinha.png" class="floating-cat" alt="Mascote">
+
+</section>
+
+<div id="cartModal" class="cart-overlay" onclick="closeCart(event)">
+  <div class="cart-box" onclick="event.stopPropagation()">
+    
+    <button class="cart-close" onclick="closeCart()">&times;</button>
+
+    <h2>Seu Carrinho</h2>
+
+    <div id="cartItems"></div>
+
+    <p class="cart-total">
+      Total: R$ <span id="cartTotal">0</span>
+    </p>
+
+    <button class="btn btn-buy" onclick="finalizarCompra()">
+      Finalizar no WhatsApp
+    </button>
+
+  </div>
+</div>
+
+
+
+<script>
+const CART_KEY = "cart_v2";
+
+function getCart(){
+  return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+}
+
+function saveCart(cart){
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  updateCartCount();
+}
+
+function updateCartCount(){
+  const cart = getCart();
+  const total = cart.reduce((sum,i)=>sum+i.qty,0);
+  document.getElementById("cartCount").innerText = total;
+}
+
+function addToCart(){
+  let cart = getCart();
+  const id = 999;
+
+  const item = cart.find(i=>i.id===id);
+
+  if(item) item.qty++;
+  else cart.push({
+    id,
+    title:"Xana Loka Rosé – Hot Ice & Vibra",
+    price:30,
+    qty:1,
+    img:"img/xanaa.png"
+  });
+
+  saveCart(cart);
+
+}
+
+function openCart(){
+  renderCart();
+  document.getElementById("cartModal").style.display="flex";
+}
+
+function closeCart(e){
+  if(!e || e.target.id === "cartModal"){
+    document.getElementById("cartModal").style.display="none";
+  }
+}
+
+
+function renderCart(){
+  const cart = getCart();
+  const box = document.getElementById("cartItems");
+  const totalEl = document.getElementById("cartTotal");
+
+  if(cart.length===0){
+    box.innerHTML="<p>Carrinho vazio.</p>";
+    totalEl.innerText="0";
+    return;
+  }
+
+  let total = 0;
+
+box.innerHTML = cart.map((item,i)=>{
+  total += item.price * item.qty;
+  return `
+    <div style="
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:12px;
+    ">
+      <img src="${item.img}" style="
+        width:60px;
+        height:60px;
+        object-fit:contain;
+        border-radius:10px;
+      ">
+      <div style="flex:1;border:none">
+        <strong>${item.title}</strong><br>
+        <small>R$ ${item.price} x ${item.qty}</small>
+      </div>
+      <button onclick="removeItem(${i})" style="border:none;background:none;">❌</button>
+    </div>
+  `;
+}).join("");
+
+
+  totalEl.innerText = total.toFixed(2);
+}
+
+function removeItem(index){
+  let cart = getCart();
+  cart.splice(index,1);
+  saveCart(cart);
+  renderCart();
+}
+
+function finalizarCompra(){
+  const cart = getCart();
+  if(cart.length===0) return;
+
+  let msg = "Olá! Quero finalizar meu pedido:%0A%0A";
+
+  cart.forEach(i=>{
+    msg += `• ${i.title} — ${i.qty}x R$ ${i.price}%0A`;
+  });
+
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  msg += `%0ATotal: R$ ${total.toFixed(2)}`;
+
+  window.open(`https://wa.me/5564993286584?text=${msg}`,"_blank");
+}
+
+function comprar(){
+  addToCart();
+  openCart();
+}
+
+updateCartCount();
+</script>
+
+
+</body>
+</html>
